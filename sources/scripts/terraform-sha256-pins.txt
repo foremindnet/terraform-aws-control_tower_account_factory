@@ -1,0 +1,4 @@
+# SHA-256 of terraform_<version>_linux_amd64.zip for each Terraform release that install-terraform.sh
+# installs, one "<version> <sha256>" line each. Take each value from a download whose SHA256SUMS
+# signature was verified against hashicorp-pgp-key.asc. See FOREMIND.md.
+1.16.4 dc94af0eef1147718ad7c8daea792ed199e3e0492eec180d0adafa2a65a879df
