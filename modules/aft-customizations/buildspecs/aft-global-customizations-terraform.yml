@@ -83,10 +83,7 @@ phases:
 
           cd /tmp
           echo "Installing Terraform"
-          curl -q -o terraform_${TF_VERSION}_linux_amd64.zip https://releases.hashicorp.com/terraform/${TF_VERSION}/terraform_${TF_VERSION}_linux_amd64.zip
-          mkdir -p /opt/aft/bin
-          unzip -q -o terraform_${TF_VERSION}_linux_amd64.zip
-          mv terraform /opt/aft/bin
+          $DEFAULT_PATH/aws-aft-core-framework/sources/scripts/install-terraform.sh "$TF_VERSION" /opt/aft/bin || exit 1
           /opt/aft/bin/terraform -no-color --version
 
           # Move back to customization module

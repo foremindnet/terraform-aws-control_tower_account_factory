@@ -175,10 +175,27 @@ resource "aws_ssm_parameter" "aft_version" {
   value = var.aft_version
 }
 
+# Foremind patch, see FOREMIND.md: the pin lines for var.tf_version, read with the pattern of
+# sources/scripts/install-terraform.sh. aft-create-pipeline installs Terraform under every distribution.
+locals {
+  terraform_pin_lines = split("\n", file("${path.module}/../../sources/scripts/terraform-sha256-pins.txt"))
+  terraform_version_pins = [
+    for pin_line in local.terraform_pin_lines : pin_line
+    if can(regex("^${replace(var.tf_version, ".", "\\.")} [0-9a-f]{64}$", pin_line))
+  ]
+}
+
 resource "aws_ssm_parameter" "tf_version" {
   name  = "/aft/config/terraform/version"
   type  = "String"
   value = var.tf_version
+
+  lifecycle {
+    precondition {
+      condition     = can(regex("^[0-9]+\\.[0-9]+\\.[0-9]+$", var.tf_version)) && length(local.terraform_version_pins) == 1
+      error_message = "Terraform ${var.tf_version} needs an x.y.z version and exactly one \"<version> <sha256>\" line in sources/scripts/terraform-sha256-pins.txt, or every AFT build stops at install-terraform.sh. Add the pin from a signature-verified download, as FOREMIND.md describes."
+    }
+  }
 }
 
 resource "aws_ssm_parameter" "tf_distribution" {
