@@ -48,8 +48,7 @@ phases:
           TF_S3_KEY=account-request/terraform.tfstate
           cd /tmp
           echo "Installing Terraform"
-          curl -o terraform_${TF_VERSION}_linux_amd64.zip https://releases.hashicorp.com/terraform/${TF_VERSION}/terraform_${TF_VERSION}_linux_amd64.zip
-          unzip -o terraform_${TF_VERSION}_linux_amd64.zip && mv terraform /usr/bin
+          $DEFAULT_PATH/aws-aft-core-framework/sources/scripts/install-terraform.sh "$TF_VERSION" /usr/bin || exit 1
           terraform --version
           cd $DEFAULT_PATH/terraform
           if ls *.jinja >/dev/null 2>&1; then
